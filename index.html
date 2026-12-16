@@ -128,6 +128,13 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .ic.web .pg{fill:light-dark(#3d6688,#5f88aa)}
 .ic.curso .pg{fill:none;stroke:var(--red);stroke-width:2.5}.ic.curso .tri{fill:var(--red)}.ic.curso{filter:none}
 .cti{flex:1}
+.chd{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.chd:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.card:not(.open)>:not(.chd){display:none}
+.chev{flex:none;align-self:center;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:light-dark(#f3ece8,#2c2624);transition:transform .2s}
+.chev::before{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg)}
+.card.open .chev{transform:rotate(180deg)}
+.card.open .chd{margin-bottom:2px}
 .cti h4{margin:8px 0 0;font:700 17.5px/1.3 "Inter Tight",sans-serif}
 .by{margin:3px 0 0;font-weight:600;font-size:14px;color:var(--mute)}
 .nt{margin:14px 0 0;color:var(--mute);font-size:15px;line-height:1.55}
@@ -372,7 +379,7 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
 <div><strong>5xx · error del servidor</strong><p>500 falló algo adentro · 502 un servidor intermedio recibió mala respuesta del de atrás · 503 servicio caído o saturado · 504 el de atrás no respondió a tiempo</p></div>
 </div></article><article class="panel" id="p-como" hidden><p class="eyebrow">Para tener a mano</p><h2>Cómo usarlo</h2><div class="rules">
 <div><strong>Paso a paso, sin fechas</strong><p>Hacé los pasos en orden y a tu ritmo. Cuando termines uno, tocá Marcar como hecho y el mapa te muestra dónde seguir.</p></div>
-<div><strong>Capítulos con tilde</strong><p>En cada libro, el recuadro Qué leer tiene casillas: tocalas a medida que terminás cada capítulo.</p></div>
+<div><strong>Capítulos con tilde</strong><p>Tocá el título de cada libro o video para desplegarlo. En cada libro, el recuadro Qué leer tiene casillas: tocalas a medida que terminás cada capítulo.</p></div>
 <div><strong>Un libro por vez</strong><p>Leé solo los capítulos indicados, en casa. Los videos y podcasts son para el laburo o el viaje.</p></div>
 <div><strong>Un libro principal por paso</strong><p>En español cuando hay uno gratis; si no, en inglés. Al lado va uno en inglés del mismo tema para practicar el idioma: leelo después del principal, que ya sabés de qué se trata. Todo es gratis y legal, salvo tus cursos de Udemy, que quedan como opcionales.</p></div>
 <div><strong>Tus tildes</strong><p>Se guardan en el navegador de cada dispositivo: lo que tildás en el celu no aparece en la tablet. Si borrás los datos del navegador, se borran.</p></div>
@@ -461,6 +468,14 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
   });
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') pub(); });
   document.querySelectorAll('[data-close]').forEach(function(c){c.addEventListener('click',pub);});
+  document.querySelectorAll('.card').forEach(function(c){
+    var hd=c.querySelector('.chd'); if(!hd) return;
+    hd.setAttribute('role','button'); hd.tabIndex=0; hd.setAttribute('aria-expanded','false');
+    var ch=document.createElement('span'); ch.className='chev'; ch.setAttribute('aria-hidden','true'); hd.appendChild(ch);
+    function t(){ var o=c.classList.toggle('open'); hd.setAttribute('aria-expanded',o?'true':'false'); }
+    hd.addEventListener('click',t);
+    hd.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); t();} });
+  });
   render();
 })();
 </script>
