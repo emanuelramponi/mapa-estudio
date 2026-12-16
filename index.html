@@ -206,6 +206,11 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
 .ptop .pn.ph{background:none}
 .ptop .pn b{font-size:22px;line-height:.9;font-weight:600}
 .ptop .pn small{font-size:10px;line-height:1.1}
+
+@keyframes swl{from{opacity:.2;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes swr{from{opacity:.2;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.panel.sw-l{animation:swl .25s ease-out}.panel.sw-r{animation:swr .25s ease-out}
+@media (prefers-reduced-motion:reduce){.panel.sw-l,.panel.sw-r{animation:none}}
 </style></head><body>
 <header class="top"><p class="eyebrow">Mapa de estudio</p><h1>De soporte a analista funcional</h1>
 <p class="hint">Tocá un paso para ver qué leer. Cuando lo termines, marcalo con el tilde.</p><p class="prog" aria-live="polite"></p></header>
@@ -381,7 +386,7 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
 <div><strong>5xx · error del servidor</strong><p>500 falló algo adentro · 502 un servidor intermedio recibió mala respuesta del de atrás · 503 servicio caído o saturado · 504 el de atrás no respondió a tiempo</p></div>
 </div></article><article class="panel" id="p-como" hidden><p class="eyebrow">Para tener a mano</p><h2>Cómo usarlo</h2><div class="rules">
 <div><strong>Paso a paso, sin fechas</strong><p>Hacé los pasos en orden y a tu ritmo. Cuando termines uno, tocá Marcar como hecho y el mapa te muestra dónde seguir.</p></div>
-<div><strong>Capítulos con tilde</strong><p>Tocá el título de cada libro o video para desplegarlo. En cada libro, el recuadro Qué leer tiene casillas: tocalas a medida que terminás cada capítulo.</p></div>
+<div><strong>Capítulos con tilde</strong><p>Tocá el título de cada libro o video para desplegarlo. En el celu podés deslizar a los costados para pasar de paso. En cada libro, el recuadro Qué leer tiene casillas: tocalas a medida que terminás cada capítulo.</p></div>
 <div><strong>Un libro por vez</strong><p>Leé solo los capítulos indicados, en casa. Los videos y podcasts son para el laburo o el viaje.</p></div>
 <div><strong>Un libro principal por paso</strong><p>En español cuando hay uno gratis; si no, en inglés. Al lado va uno en inglés del mismo tema para practicar el idioma: leelo después del principal, que ya sabés de qué se trata. Todo es gratis y legal, salvo tus cursos de Udemy, que quedan como opcionales.</p></div>
 <div><strong>Tus tildes</strong><p>Se guardan en el navegador de cada dispositivo: lo que tildás en el celu no aparece en la tablet. Si borrás los datos del navegador, se borran.</p></div>
@@ -479,6 +484,24 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
     hd.addEventListener('click',t);
     hd.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); t();} });
   });
+  (function(){
+    var x0=null,y0=0,t0=0,skip=false;
+    sb.addEventListener('touchstart',function(ev){
+      if(ev.touches.length!==1){x0=null;return;}
+      var t=ev.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); skip=false;
+      for(var el=ev.target; el&&el!==sb; el=el.parentElement){ if(el.scrollWidth>el.clientWidth+2 && getComputedStyle(el).overflowX!=='visible'){skip=true;break;} }
+    },{passive:true});
+    sb.addEventListener('touchend',function(ev){
+      if(x0===null||skip) return;
+      var t=ev.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+      if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t0>700) return;
+      var p=document.querySelector('.panel:not([hidden])'); if(!p) return;
+      var a=p.querySelector(dx<0?'.ptop a.nx':'.ptop a.pv'); if(!a) return;
+      var np=document.getElementById('p-'+a.getAttribute('href').slice(1));
+      location.hash=a.getAttribute('href');
+      if(np){ np.classList.remove('sw-l','sw-r'); void np.offsetWidth; np.classList.add(dx<0?'sw-l':'sw-r'); }
+    },{passive:true});
+  })();
   render();
 })();
 </script>
