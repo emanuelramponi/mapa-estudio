@@ -211,6 +211,11 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
 @keyframes swr{from{opacity:.2;transform:translateX(-40px)}to{opacity:1;transform:none}}
 .panel.sw-l{animation:swl .25s ease-out}.panel.sw-r{animation:swr .25s ease-out}
 @media (prefers-reduced-motion:reduce){.panel.sw-l,.panel.sw-r{animation:none}}
+
+.close.fx{position:absolute;z-index:12;width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--land1);font-size:17px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:opacity .2s}
+body:not(.open) .close.fx{opacity:0;pointer-events:none}
+@media (max-width:899px){.close.fx{top:-54px;right:12px}}
+@media (min-width:900px){.close.fx{top:14px;left:-56px}}
 </style></head><body>
 <header class="top"><p class="eyebrow">Mapa de estudio</p><h1>De soporte a analista funcional</h1>
 <p class="hint">Tocá un paso para ver qué leer. Cuando lo termines, marcalo con el tilde.</p><p class="prog" aria-live="polite"></p></header>
@@ -329,7 +334,7 @@ a:focus-visible,.close:focus-visible{outline:3px solid var(--red);outline-offset
 <div class="scrim" data-close></div>
 <aside class="sheet" aria-hidden="true" aria-label="Contenido de la parada">
 <div class="grab" aria-hidden="true"></div>
-<div class="sheet-head"><span class="eyebrow" style="margin:0">Paso</span><a class="close" href="#" data-close>✕ Volver al mapa</a></div>
+<a class="close fx" href="#" data-close aria-label="Cerrar y volver al mapa" title="Volver al mapa">✕</a>
 <div class="sheet-body"><article class="panel stopp s1" id="p-t1" hidden><header class="ptop"><span class="pn ph" aria-hidden="true"></span><div class="phead"><span class="pbadge">1</span><div><p class="eyebrow">Fase 1 · Analista funcional</p><h2>Requisitos y el rol del analista</h2></div></div><a class="pn nx" href="#t2" aria-label="Paso siguiente: Paso 2, Documentación, historias de usuario y casos de uso" title="Paso 2: Documentación, historias de usuario y casos de uso"><b aria-hidden="true">›</b><small>Paso 2</small></a></header>
 <div class="stepbar"><span class="sign">Paso 1 de 12</span><button class="done-btn" type="button" data-step="t1" aria-pressed="false"><span class="dbox" aria-hidden="true"></span><span class="dl">Marcar como hecho</span></button></div>
 <div class="whyc"><strong>Por qué esta parada</strong><p>Qué es un requisito, cómo se obtiene y se prioriza, y dónde encaja el analista funcional en el proyecto.</p></div>
